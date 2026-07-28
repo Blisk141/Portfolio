@@ -140,16 +140,27 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const navToggle = document.getElementById('nav-toggle');
 const navItems = document.getElementById('nav-items');
 
+const setMenuOpen = (isOpen) => {
+  navItems.classList.toggle('open', isOpen);
+  navToggle.classList.toggle('open', isOpen);
+  navToggle.setAttribute('aria-expanded', String(isOpen));
+  document.body.classList.toggle('menu-open', isOpen);
+};
+
 navToggle.addEventListener('click', () => {
-  const isOpen = navItems.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', isOpen);
+  setMenuOpen(!navItems.classList.contains('open'));
 });
 
 navItems.querySelectorAll('.nav__link').forEach(link => {
   link.addEventListener('click', () => {
-    navItems.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
+    setMenuOpen(false);
   });
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 900) {
+    setMenuOpen(false);
+  }
 });
 
 // ---- Back to Top ----
