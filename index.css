@@ -728,7 +728,31 @@ img {
 
   .project-card__frame--pivo,
   .pivo-preview {
-    min-height: 280px;
+    min-height: 260px;
+    padding: 1.5rem 1rem;
+  }
+
+  .pivo-device {
+    width: min(240px, 92%);
+  }
+
+  .pivo-device__screen {
+    min-height: 260px;
+    padding: 14px 12px 16px;
+  }
+
+  .pivo-device__orb {
+    width: 64px;
+    height: 64px;
+  }
+
+  .pivo-device__orb::after {
+    inset: 20px;
+  }
+
+  .pivo-device__chips span {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
   }
 
   .pivo-device__title {
@@ -1033,11 +1057,15 @@ img {
   background: #070605;
   aspect-ratio: auto;
   min-height: 340px;
+  overflow: hidden;
+  width: 100%;
 }
 
 .pivo-preview {
   position: relative;
   min-height: 340px;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1065,6 +1093,9 @@ img {
   position: relative;
   z-index: 1;
   width: min(260px, 100%);
+  max-width: 100%;
+  margin-inline: auto;
+  flex-shrink: 0;
   background: linear-gradient(165deg, #221e1a, #0e0c0a);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 32px;
@@ -1099,7 +1130,10 @@ img {
 .pivo-device__logo {
   width: 34px;
   height: 34px;
+  max-width: 34px;
+  max-height: 34px;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .pivo-device__badge {
@@ -1176,12 +1210,14 @@ img {
   padding: 3rem;
 }
 
-.project-card--reverse .project-card__body {
-  direction: rtl;
-}
+@media (min-width: 901px) {
+  .project-card--reverse .project-card__body {
+    direction: rtl;
+  }
 
-.project-card--reverse .project-card__body > * {
-  direction: ltr;
+  .project-card--reverse .project-card__body > * {
+    direction: ltr;
+  }
 }
 
 .project-card__info,
@@ -1280,12 +1316,11 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .project-card--reverse .project-card__body {
-    direction: ltr;
-  }
-
   .project-card__visual {
     order: -1;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
 }
 
