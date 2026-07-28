@@ -243,3 +243,43 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     window.scrollTo({ top, behavior: 'smooth' });
   });
 });
+
+// ---- Eday screenshot carousel ----
+(() => {
+  const root = document.querySelector('[data-eday-carousel]');
+  if (!root) return;
+
+  const slides = [
+    './images/eday/home.png',
+    './images/eday/login.png',
+    './images/eday/register.png',
+    './images/eday/welcome.png',
+    './images/eday/listings.png',
+  ];
+
+  const mainImg = root.querySelector('[data-eday-slide]');
+  const dots = [...root.querySelectorAll('[data-eday-dot]')];
+  let index = 0;
+  let timer;
+
+  const show = (i) => {
+    index = (i + slides.length) % slides.length;
+    mainImg.src = slides[index];
+    dots.forEach((dot, di) => dot.classList.toggle('is-active', di === index));
+  };
+
+  const start = () => {
+    clearInterval(timer);
+    timer = setInterval(() => show(index + 1), 3200);
+  };
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      show(Number(dot.dataset.edayDot));
+      start();
+    });
+  });
+
+  show(0);
+  start();
+})();

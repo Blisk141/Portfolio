@@ -79,12 +79,12 @@
 
       <p class="hero__desc">
         Software Developer // Novosibirsk, Russia<br />
-        <span class="hero__desc-sub">Python · Vue · TypeScript · Telegram Bots · Web</span>
+        <span class="hero__desc-sub">Python · Kotlin · Vue · TypeScript · Android · Web</span>
       </p>
 
       <div class="hero__stats">
         <div class="hero__stat">
-          <span class="hero__stat-value" data-count="4">0</span>
+          <span class="hero__stat-value" data-count="5">0</span>
           <span class="hero__stat-label">PROJECTS</span>
         </div>
         <div class="hero__stat">
@@ -157,9 +157,57 @@
             </div>
           </article>
 
-          <article class="project-card project-card--pivo" data-reveal>
+          <article class="project-card project-card--eday" data-reveal>
             <div class="project-card__header">
               <span class="project-card__id">PRJ-002</span>
+              <span class="project-card__status project-card__status--deployed">COURSEWORK</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__info">
+                <h3 class="project-card__title">Eday — Android Auction App</h3>
+                <p class="project-card__desc">
+                  Мобильное приложение-аукцион (аналог eBay) — проектная работа за 2 курс.
+                  Полная регистрация и вход (почта / номер), минимальная капча, каталог лотов,
+                  активные торги, избранное, профиль с балансом и верификацией.
+                  UI в стиле OldMoney: тёмная тема, золотые акценты.
+                </p>
+                <ul class="project-card__tags">
+                  <li>kotlin</li>
+                  <li>jetpack compose</li>
+                  <li>firebase</li>
+                  <li>android</li>
+                </ul>
+              </div>
+              <div class="project-card__visual">
+                <div class="project-card__frame project-card__frame--eday">
+                  <div class="eday-preview" data-eday-carousel>
+                    <div class="eday-preview__phones">
+                      <div class="eday-phone eday-phone--side">
+                        <img src="./images/eday/catalog.png" alt="Eday каталог" loading="lazy" />
+                      </div>
+                      <div class="eday-phone eday-phone--main">
+                        <img src="./images/eday/home.png" alt="Eday главная" loading="lazy" data-eday-slide />
+                      </div>
+                      <div class="eday-phone eday-phone--side">
+                        <img src="./images/eday/profile.png" alt="Eday профиль" loading="lazy" />
+                      </div>
+                    </div>
+                    <div class="eday-preview__dots" aria-hidden="true">
+                      <button type="button" class="eday-dot is-active" data-eday-dot="0" aria-label="Home"></button>
+                      <button type="button" class="eday-dot" data-eday-dot="1" aria-label="Login"></button>
+                      <button type="button" class="eday-dot" data-eday-dot="2" aria-label="Register"></button>
+                      <button type="button" class="eday-dot" data-eday-dot="3" aria-label="Welcome"></button>
+                      <button type="button" class="eday-dot" data-eday-dot="4" aria-label="Listings"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--pivo" data-reveal>
+            <div class="project-card__header">
+              <span class="project-card__id">PRJ-003</span>
               <span class="project-card__status project-card__status--wip">IN DEV</span>
             </div>
             <div class="project-card__body">
@@ -217,7 +265,7 @@
 
           <article class="project-card" data-reveal>
             <div class="project-card__header">
-              <span class="project-card__id">PRJ-003</span>
+              <span class="project-card__id">PRJ-004</span>
               <span class="project-card__status project-card__status--active">ACTIVE</span>
             </div>
             <div class="project-card__body">
@@ -245,7 +293,7 @@
 
           <article class="project-card project-card--reverse" data-reveal>
             <div class="project-card__header">
-              <span class="project-card__id">PRJ-004</span>
+              <span class="project-card__id">PRJ-005</span>
               <span class="project-card__status project-card__status--deployed">DEPLOYED</span>
             </div>
             <div class="project-card__body">
@@ -341,6 +389,20 @@
         </div>
 
         <div class="skills-grid" data-reveal>
+          <div class="skill-item">
+            <div class="skill-item__header">
+              <span class="skill-item__name">Kotlin / Jetpack Compose</span>
+              <span class="skill-item__pct">78%</span>
+            </div>
+            <div class="skill-item__bar"><div class="skill-item__fill" data-width="78"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item__header">
+              <span class="skill-item__name">Firebase</span>
+              <span class="skill-item__pct">72%</span>
+            </div>
+            <div class="skill-item__bar"><div class="skill-item__fill" data-width="72"></div></div>
+          </div>
           <div class="skill-item">
             <div class="skill-item__header">
               <span class="skill-item__name">Vue / TypeScript</span>
