@@ -10,7 +10,7 @@
   <meta name="keywords" content="Blisk, Python, aiogram, разработчик, Novosibirsk" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&family=Unbounded:wght@700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
 
@@ -84,7 +84,7 @@
 
       <div class="hero__stats">
         <div class="hero__stat">
-          <span class="hero__stat-value" data-count="3">0</span>
+          <span class="hero__stat-value" data-count="4">0</span>
           <span class="hero__stat-label">PROJECTS</span>
         </div>
         <div class="hero__stat">
@@ -157,9 +157,67 @@
             </div>
           </article>
 
-          <article class="project-card project-card--reverse" data-reveal>
+          <article class="project-card project-card--reverse project-card--pivo" data-reveal>
             <div class="project-card__header">
               <span class="project-card__id">PRJ-002</span>
+              <span class="project-card__status project-card__status--wip">IN DEV</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__info">
+                <h3 class="project-card__title">PIVO VPN — pivotop.space</h3>
+                <p class="project-card__desc">
+                  Собственный VPN-сервис с Telegram-ботом для подключения и управления подпиской.
+                  Работает со всеми российскими сервисами — Госуслуги, Ozon, Wildberries, Avito,
+                  банки РФ — без необходимости отключать VPN. Сейчас в разработке: обход глушилок
+                  в районах важных субъектов РФ.
+                </p>
+                <ul class="project-card__tags">
+                  <li>python</li>
+                  <li>telegram-bot</li>
+                  <li>vless</li>
+                  <li>vpn</li>
+                </ul>
+                <div class="project-card__links">
+                  <a href="https://pivotop.space" target="_blank" rel="noopener" class="project-card__link">
+                    VISIT SITE <span>→</span>
+                  </a>
+                  <a href="https://t.me/Pivo_vpnbot" target="_blank" rel="noopener" class="project-card__link">
+                    OPEN BOT <span>→</span>
+                  </a>
+                </div>
+              </div>
+              <div class="project-card__visual">
+                <div class="project-card__frame project-card__frame--pivo">
+                  <div class="pivo-preview" aria-hidden="true">
+                    <div class="pivo-preview__glow"></div>
+                    <div class="pivo-device">
+                      <div class="pivo-device__screen">
+                        <div class="pivo-device__top">
+                          <img src="./images/pivo-vpn-logo.png" alt="" class="pivo-device__logo" />
+                          <span class="pivo-device__badge">ONLINE</span>
+                        </div>
+                        <div class="pivo-device__orb-wrap">
+                          <div class="pivo-device__orb"></div>
+                        </div>
+                        <p class="pivo-device__title">VPN без горечи</p>
+                        <p class="pivo-device__sub">Интернет на полной</p>
+                        <div class="pivo-device__chips">
+                          <span>Госуслуги</span>
+                          <span>Ozon</span>
+                          <span>WB</span>
+                          <span>Банки РФ</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal>
+            <div class="project-card__header">
+              <span class="project-card__id">PRJ-003</span>
               <span class="project-card__status project-card__status--active">ACTIVE</span>
             </div>
             <div class="project-card__body">
@@ -185,9 +243,9 @@
             </div>
           </article>
 
-          <article class="project-card" data-reveal>
+          <article class="project-card project-card--reverse" data-reveal>
             <div class="project-card__header">
-              <span class="project-card__id">PRJ-003</span>
+              <span class="project-card__id">PRJ-004</span>
               <span class="project-card__status project-card__status--deployed">DEPLOYED</span>
             </div>
             <div class="project-card__body">
