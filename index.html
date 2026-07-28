@@ -1,242 +1,348 @@
-<!-- 
-  Github Repo: https://github.com/blisk154/Portfolio/
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="shortcut icon" type="image/png" href="./images/favicon.png" />
-
-  <!-- Put your site title here -->
-  <title>
-    Blisk Portfolio
-  </title>
-
-  <meta name="description" content="Add small description of yourslef.">
-  <!-- Add some coding keywords below, Ex: (React, CSS etc) -->
-  <meta name="keywords" content="Put your name, skills and some coding keywords" />
+  <title>BLISK // ctOS PROFILE</title>
+  <meta name="description" content="Соколов Андрей — Python-разработчик. Telegram-боты, веб, автоматизация.">
+  <meta name="keywords" content="Blisk, Python, aiogram, разработчик, Novosibirsk" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css" />
 </head>
 
 <body>
 
-  <!-- ***** Header ***** -->
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <!-- Boot Screen -->
+  <div class="boot-screen" id="boot-screen">
+    <div class="boot-screen__inner">
+      <div class="boot-screen__logo">
+        <span class="boot-screen__icon">◈</span>
+        <span class="boot-screen__brand">ctOS</span>
+        <span class="boot-screen__version">v7.3.1</span>
+      </div>
+      <div class="boot-screen__terminal" id="boot-terminal"></div>
+      <div class="boot-screen__progress">
+        <div class="boot-screen__progress-bar" id="boot-progress"></div>
+      </div>
+      <p class="boot-screen__status" id="boot-status">INITIALIZING...</p>
+    </div>
+  </div>
+
+  <!-- Fixed Site Header -->
+  <div class="site-top" id="site-top">
+    <nav class="nav" role="navigation">
+      <a href="#top" class="nav__brand">
+        <span class="nav__brand-icon">◈</span>
+        <span class="nav__brand-text">BLISK<span class="nav__brand-dot">.</span>SYS</span>
+      </a>
+      <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__items" id="nav-items">
+        <li><a href="#work" class="nav__link" data-text="PROJECTS">PROJECTS</a></li>
+        <li><a href="#about" class="nav__link" data-text="PROFILE">PROFILE</a></li>
+        <li><a href="#skills" class="nav__link" data-text="SKILLS">SKILLS</a></li>
+        <li><a href="#contact" class="nav__link" data-text="CONTACT">CONTACT</a></li>
+      </ul>
+      <div class="nav__meta">
+        <span class="nav__node">NSK-47</span>
+        <span class="nav__clock" id="hud-clock">00:00:00</span>
+      </div>
+    </nav>
+  </div>
 
   <header class="header" role="banner" id="top">
-    <div class="row">
-      <nav class="nav" role="navigation">
-        <ul class="nav__items">
-          <li class="nav__item"><a href="#work" class="nav__link">Work</a></li>
-          <li class="nav__item"><a href="#clients" class="nav__link">Clients</a></li>
-          <li class="nav__item">
-            <a href="#about" class="nav__link">About</a>
-          </li>
-          <li class="nav__item">
-            <a href="#contact" class="nav__link">Contact</a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-    <div class="header__text-box row">
-      <div class="header__text">
-        <h1 class="heading-primary">
-          <span>Соколов Андрей Сергеевич</span>
-        </h1>
-        <p>A Software Developer based in Novosibirsk, Russia.</p>
-        <a href="#contact" class="btn btn--pink">Get in touch</a>
+    <div class="hero">
+      <div class="hero__corner hero__corner--tl"></div>
+      <div class="hero__corner hero__corner--tr"></div>
+      <div class="hero__corner hero__corner--bl"></div>
+      <div class="hero__corner hero__corner--br"></div>
+
+      <div class="hero__tag">
+        <span class="hero__tag-line"></span>
+        <span>ACCESS GRANTED — PROFILE UNLOCKED</span>
+      </div>
+
+      <h1 class="hero__title glitch" data-text="СОКОЛОВ АНДРЕЙ">
+        <span class="hero__title-main">СОКОЛОВ АНДРЕЙ</span>
+      </h1>
+
+      <p class="hero__alias">ALIAS: <span class="hero__alias-name">BLISK</span> // UID: #0xB154</p>
+
+      <p class="hero__desc">
+        Software Developer // Novosibirsk, Russia<br />
+        <span class="hero__desc-sub">Python · Telegram Bots · Web · Automation</span>
+      </p>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-value" data-count="2">0</span>
+          <span class="hero__stat-label">PROJECTS</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-value" data-count="3">0</span>
+          <span class="hero__stat-label">LANGUAGES</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-value hero__stat-value--text">∞</span>
+          <span class="hero__stat-label">CURIOSITY</span>
+        </div>
+      </div>
+
+      <div class="hero__actions">
+        <a href="#contact" class="btn btn--primary">
+          <span class="btn__icon">▶</span>
+          INITIATE CONTACT
+        </a>
+        <a href="#work" class="btn btn--ghost">
+          <span class="btn__icon">◈</span>
+          VIEW PROJECTS
+        </a>
+      </div>
+
+      <div class="hero__scroll">
+        <span>SCROLL</span>
+        <div class="hero__scroll-line"></div>
       </div>
     </div>
   </header>
 
   <main role="main">
 
-    <!-- ***** Work ***** -->
+    <!-- Projects -->
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__index">// 01</span>
+          <h2 class="section__title">PROJECTS<span class="section__title-accent">.DAT</span></h2>
+          <p class="section__subtitle">Загруженные модули из архива разработчика</p>
+        </div>
 
-    <section class="work" id="work">
-      <div class="row">
-        <h2>My Work</h2>
-        <div class="work__boxes">
+        <div class="projects">
 
-
-          <div class="work__box">
-            <div class="work__text">
-              <h3>Telegram-бот Конвертер валют</h3>
-              <p>
-                Бесплатный телеграмм бот конвертер валют, которым может пользоваться каждый. Парсит информацию о курсах валют в прямом эфире с сайта ЦБ РФ
-              </p>
-              <ul class="work__list">
-                <li>python</li>
-                <li>aiogram</li>
-<!--                <li>JavaScript</li>-->
-<!--                <li>Parcel</li>-->
-              </ul>
-
-              <div class="work__links">
-                <a href="https://t.me/Currency_converter_qbot" target="_blank" class="link__text"> 
-                  Open the bot <span>&rarr;</span>
-              </a> 
-<!--                <a href="Ссылка" title="View Source Code" target="_blank">
-                  <img src="./images/github.svg" class="work__code" alt="GitHub">-->
+          <article class="project-card" data-reveal>
+            <div class="project-card__header">
+              <span class="project-card__id">PRJ-001</span>
+              <span class="project-card__status project-card__status--active">ACTIVE</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__info">
+                <h3 class="project-card__title">Telegram-бот Конвертер валют</h3>
+                <p class="project-card__desc">
+                  Бесплатный телеграм-бот конвертер валют. Парсит курсы валют в прямом эфире с сайта ЦБ РФ.
+                </p>
+                <ul class="project-card__tags">
+                  <li>python</li>
+                  <li>aiogram</li>
+                </ul>
+                <a href="https://t.me/Currency_converter_qbot" target="_blank" rel="noopener" class="project-card__link">
+                  OPEN BOT <span>→</span>
                 </a>
               </div>
+              <div class="project-card__visual">
+                <div class="project-card__frame">
+                  <img src="./images/telegramm.png" alt="Currency Converter Bot" loading="lazy" />
+                  <div class="project-card__scan" aria-hidden="true"></div>
+                </div>
+              </div>
             </div>
-            <div class="work__image-box">
-              <img src="./images/загрузка.gif" class="work__image" alt="Project 1" />
+          </article>
+
+          <article class="project-card project-card--reverse" data-reveal>
+            <div class="project-card__header">
+              <span class="project-card__id">PRJ-002</span>
+              <span class="project-card__status project-card__status--deployed">DEPLOYED</span>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__info">
+                <h3 class="project-card__title">TechShop — Мини сайт</h3>
+                <p class="project-card__desc">
+                  Тестовый сайт для минимаркета цифровой электроники TechShop.
+                </p>
+                <ul class="project-card__tags">
+                  <li>html</li>
+                  <li>css</li>
+                </ul>
+                <a href="https://blisk154.github.io/techshop/" target="_blank" rel="noopener" class="project-card__link">
+                  VISIT SITE <span>→</span>
+                </a>
+              </div>
+              <div class="project-card__visual">
+                <div class="project-card__frame">
+                  <img src="./images/TechShop.png" alt="TechShop" loading="lazy" />
+                  <div class="project-card__scan" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__index">// 02</span>
+          <h2 class="section__title">PROFILE<span class="section__title-accent">.SYS</span></h2>
+          <p class="section__subtitle">Досье субъекта в системе ctOS</p>
+        </div>
+
+        <div class="profile" data-reveal>
+          <div class="profile__photo-wrap">
+            <div class="profile__photo-frame">
+              <img src="./images/tom.gif" alt="Blisk" class="profile__photo" loading="lazy" />
+              <div class="profile__photo-overlay" aria-hidden="true">
+                <span>SCANNING...</span>
+              </div>
+            </div>
+            <div class="profile__meta">
+              <div class="profile__meta-row">
+                <span class="profile__meta-key">NAME</span>
+                <span class="profile__meta-val">Соколов А.С.</span>
+              </div>
+              <div class="profile__meta-row">
+                <span class="profile__meta-key">LOCATION</span>
+                <span class="profile__meta-val">Novosibirsk, RU</span>
+              </div>
+              <div class="profile__meta-row">
+                <span class="profile__meta-key">STATUS</span>
+                <span class="profile__meta-val profile__meta-val--active">AVAILABLE</span>
+              </div>
             </div>
           </div>
 
-          <div class="work__box">
-            <div class="work__text">
-              <h3>Мини сайт</h3>
-              <p>
-                Тестовый сайт для минимаркета цифровой электроники TechShop.
-              </p>
-              <ul class="work__list">
-                <li>Html</li>
-                <li>Css</li>
-<!--                <li>Node</li>
-                <li>MongoDB</li>-->
-              </ul>
-
-              <div class="work__links">
-                <a href="https://blisk154.github.io/techshop/" class="link__text">
-                  Visit Site <span>&rarr;</span>
-                </a>
-                <a href="#">
-<!--                  <img src="./images/github.svg" class="work__code" title="View Source Code" alt="GitHub">-->
-                </a>
+          <div class="profile__content">
+            <div class="profile__terminal">
+              <div class="profile__terminal-bar">
+                <span class="profile__terminal-dot"></span>
+                <span class="profile__terminal-dot"></span>
+                <span class="profile__terminal-dot"></span>
+                <span class="profile__terminal-title">bio.log</span>
               </div>
-            </div>
-            <div class="work__image-box">
-              <img src="./images/TechShop.png" class="work__image" alt="Project 1" />
-            </div>
-          </div>
-
-          <div class="work__box">
-            <div class="work__text">
-<!--              <h3>Notificator</h3>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quod,
-                eius.
-              </p>
-              <ul class="work__list">
-                <li>React</li>
-                <li>Next.js</li>
-                <li>Node</li>
-                <li>MongoDB</li>
-              </ul>
-
-              <div class="work__links">
-                <a href="#" class="link__text">
-                  Visit Site <span>&rarr;</span>
-                </a>
-                <a href="#">
-                  <img src="./images/github.svg" class="work__code" title="View Source Code" alt="GitHub">
-                </a>
+              <div class="profile__terminal-body">
+                <p><span class="terminal-prompt">root@blisk:~$</span> cat bio.txt</p>
+                <p class="profile__text">
+                  Я начинающий разработчик, увлечённый созданием разных интересных проектов на Python.
+                  Люблю превращать идеи в работающий код и делать проекты, которые приносят пользу.
+                  Стремлюсь к постоянному развитию и изучаю новые технологии, чтобы мои решения были современными и удобными.
+                </p>
+                <p><span class="terminal-prompt">root@blisk:~$</span> <span class="terminal-cursor">_</span></p>
               </div>
-            </div>
-            <div class="work__image-box">
-              <img src="./images/project-3.png" class="work__image" alt="Project 3" />-->
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ***** Clients *****
-
-    <section class="client" id="clients">
-      <div class="row">
-        <h2>Clients</h2>
-        <div class="client__logos">
-          <img src="./images/ronjones.png" class="client__logo" alt="Company 2" />
-          <img src="./images/goldengrid.png" class="client__logo" alt="Company 3" />
-          <img src="./images/bullseye.png" class="client__logo" alt="Company 1" />
-          <img src="./images/mighty-furnitures.png" class="client__logo" alt="Company 1" />
-          <img src="./images/fastlane.png" class="client__logo" alt="Company 3" />
-          <img src="./images/chippy.png" class="client__logo" alt="Company 1" />
+    <!-- Skills -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__index">// 03</span>
+          <h2 class="section__title">SKILLS<span class="section__title-accent">.EXE</span></h2>
+          <p class="section__subtitle">Активные модули и компетенции</p>
         </div>
-      </div>
-    </section> -->
 
-    <!-- ***** About ***** -->
-
-    <section class="about" id="about">
-      <div class="row">
-        <h2>Обо мне</h2>
-        <div class="about__content">
-          <div class="about__text">
-            <!-- Replace the below paragraph with info about yourself -->
-            <p>
-              Я начинающий разработчик, увлечённый созданием разных интересных проектов на Python.
-              Люблю превращать идеи в работающий код и делать проекты, которые приносят пользу.
-              Стремлюсь к постоянному развитию и изучаю новые технологии, чтобы мои решения были современными и удобными.
-            </p>
-            <!-- Provide a link to your resume -->
-            <a href="#" class="btn">My Resume</a>
+        <div class="skills-grid" data-reveal>
+          <div class="skill-item">
+            <div class="skill-item__header">
+              <span class="skill-item__name">Python</span>
+              <span class="skill-item__pct">85%</span>
+            </div>
+            <div class="skill-item__bar"><div class="skill-item__fill" data-width="85"></div></div>
           </div>
-
-          <div class="about__photo-container">
-            <!-- Add a nice photo of yourself -->
-            <img class="about__photo" src="./images/tom.gif" alt="" />
+          <div class="skill-item">
+            <div class="skill-item__header">
+              <span class="skill-item__name">Aiogram / Telegram Bots</span>
+              <span class="skill-item__pct">80%</span>
+            </div>
+            <div class="skill-item__bar"><div class="skill-item__fill" data-width="80"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item__header">
+              <span class="skill-item__name">HTML / CSS</span>
+              <span class="skill-item__pct">75%</span>
+            </div>
+            <div class="skill-item__bar"><div class="skill-item__fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-item__header">
+              <span class="skill-item__name">Web Scraping / Automation</span>
+              <span class="skill-item__pct">70%</span>
+            </div>
+            <div class="skill-item__bar"><div class="skill-item__fill" data-width="70"></div></div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__index">// 04</span>
+          <h2 class="section__title">CONTACT<span class="section__title-accent">.LINK</span></h2>
+          <p class="section__subtitle">Установить защищённое соединение</p>
+        </div>
+
+        <div class="contact-panel" data-reveal>
+          <div class="contact-panel__icon">◈</div>
+          <p class="contact-panel__text">
+            Вы ищете разработчика для вашего Telegram-бота?
+            Хотите сделать крутой сайт?
+            Мечтаете, чтобы нужная вам информация автоматически парсилась в Telegram-бот?
+            Или нуждаетесь в автоматизации процессов на Python? Тогда вы точно по адресу!
+            Не стесняйтесь — дайте знать, я обязательно вам отвечу.
+          </p>
+          <a href="mailto:mr.blisk@mail.ru" class="btn btn--primary btn--large">
+            <span class="btn__icon">✉</span>
+            mr.blisk@mail.ru
+          </a>
+          <div class="contact-panel__channels">
+            <a href="https://github.com/blisk154" target="_blank" rel="noopener" class="contact-channel" title="GitHub">
+              <img src="./images/github.svg" alt="GitHub" />
+              <span>GitHub</span>
+            </a>
+            <a href="https://t.me/mrBlisk" target="_blank" rel="noopener" class="contact-channel" title="Telegram">
+              <img src="./images/telegram.svg" alt="Telegram" />
+              <span>Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ***** Contact ***** -->
-
-  <section class="contact" id="contact">
-    <div class="row">
-      <h2>Связаться со мной</h2>
-      <div class="contact__info">
-        <p>
-          Вы ищете разработчика для вашего Telegram-бота?
-          Хотите сделать крутой сайт?
-          Мечтаете, чтобы нужная вам информация автоматически парсилась в Telegram-бот?
-          Или нуждаетесь в автоматизации процессов на Python? Тогда вы точно по адресу!
-          Не стесняйтесь — дайте знать, я обязательно вам отвечу.
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <p class="footer__copy">
+          <span class="footer__brand">◈ BLISK.SYS</span>
+          <span class="footer__sep">//</span>
+          &copy; 2026 — ALL SYSTEMS OPERATIONAL
         </p>
-        <!-- Replace the email with yours -->
-        <a href="mailto:you@example.com" class="btn">mr.blisk@mail.ru</a>
+        <p class="footer__credit">
+          Designed &amp; developed by <a href="https://github.com/blisk154">Blisk</a>
+        </p>
       </div>
-    </div>
-  </section>
-
-  <!-- ***** Footer ***** -->
-
-  <footer role="contentinfo" class="footer">
-    <div class="row">
-      <ul class="footer__social-links">
-        <li class="footer__social-link-item">
-<!--          <a href="https://twitter.com/nisarhassan12/" title="Link to Twitter Profile">
-            <img src="./images/twitter.svg" class="footer__social-image" alt="Twitter">
-          </a> -->
-        </li>
-        <li class="footer__social-link-item">
-          <a href="https://github.com/blisk154" title="Link to Github Profile">
-            <img src="./images/github.svg" class="footer__social-image" alt="Github">
-          </a>
-        </li>
-        </li>
-        <li class="footer__social-link-item">
-          <a href="https://t.me/mrBlisk">
-            <img src="./images/telegram.svg" title="Link to telegram Profile" class="footer__social-image" alt="Linkedin">
-          </a>
-        </li>
-      </ul>
-
-      <p>
-        &copy; 2025 - Template designed & developed by <a href="https://github.com/blisk154" class="link">Blisk</a>.
-      </p>
     </div>
   </footer>
 
-  <a href="#top" class="back-to-top" title="Back to Top">
-    <img src="./images/arrow-up.svg" alt="Back to Top" class="back-to-top__image"/>
+  <a href="#top" class="back-to-top" id="back-to-top" title="Back to Top" aria-label="Back to top">
+    <span>▲</span>
   </a>
+
   <script src="./index.js"></script>
 </body>
 
